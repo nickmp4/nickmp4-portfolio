@@ -52,6 +52,8 @@ export default function BootScreen() {
     useEffect(() => {
         if (phase === "done") {
             sessionStorage.setItem("booted", "1");
+            document.documentElement.dataset.booted = "true";
+            window.dispatchEvent(new Event("boot:done"));
             return;
         }
         document.body.style.overflow = "hidden";
