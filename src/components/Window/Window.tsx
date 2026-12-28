@@ -1,4 +1,5 @@
-import { useState,type ReactNode } from "react";
+import { useRef, useState,type ReactNode } from "react";
+import { gsap, useGSAP } from "../../lib/gsap";
 import styles from "./Window.module.css";
 
 interface WindowProperties {
@@ -10,12 +11,32 @@ interface WindowProperties {
 }
 
 export default function Window({id, title, children, headingLevel = "h2", className = ""}: WindowProperties) {
+    const ref = useRef<HTMLElement>(null);
     const [minimized, setMinimized] = useState(false);  
     const Heading = headingLevel;
     const headingId = `${id}-title`;
     const bodyId = `${id}-body`;
+
+    useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        ref.current,
+        { clipPath: "inset(0 0 100% 0)" },
+        {
+          clipPath: "inset(0 0 0% 0)",
+          ease: "steps(8)",          
+          duration: 0.45,
+          clearProps: "clipPath",    
+          scrollTrigger: { trigger: ref.current, start: "top 85%", once: true },
+        }
+      );
+    });
+  }, { scope: ref });
+
     return (
         <section
+        ref={ref}
         id={id}
         className={`window ${styles.window} ${className}`}
         aria-labelledby={headingId}
