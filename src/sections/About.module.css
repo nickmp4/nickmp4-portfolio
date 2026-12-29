@@ -28,23 +28,43 @@
 
 
 .profile {
+  container: profile / inline-size;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-.frame {
+.photoArea {
+  position: relative;
   width: 100%;
   max-width: 260px;
+  margin-bottom: 1rem;
+}
+
+.frame {
+  width: 100%;
   aspect-ratio: 1 / 1;
   padding: 2px;
-  margin-bottom: 1rem;
   box-shadow:
     inset -1px -1px var(--bevel-highlight),
     inset 1px 1px var(--bevel-shadow),
     inset -2px -2px var(--bevel-light),
     inset 2px 2px var(--bevel-dark);
+}
+
+@container profile (min-width: 520px) {
+  .photoArea {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 18px;     
+    max-width: none;
+  }
+
+  .frame {
+    grid-column: 2;        
+  }
 }
 
 .photo {
@@ -89,4 +109,102 @@
 
 .pane[data-minimized] {
   align-self: start;
+}
+
+button.bubble {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  min-width: 0;           
+  min-height: 0;
+  padding: 8px 10px;
+  text-align: left;
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text);
+  text-shadow: none;      
+  -webkit-font-smoothing: antialiased;
+  cursor: pointer;
+}
+
+button.bubble:not(:disabled):active {
+  text-shadow: none;
+  box-shadow:
+    inset -1px -1px var(--bevel-highlight),
+    inset 1px 1px var(--bevel-shadow),
+    inset -2px -2px var(--bevel-light),
+    inset 2px 2px var(--bevel-dark);
+}
+
+
+button.bubble::before,
+button.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-style: solid;
+  border-color: transparent;
+  pointer-events: none;
+}
+
+button.bubble::before {         
+  bottom: 100%;
+  border-width: 0 9px 10px;
+  border-bottom-color: var(--bevel-dark);
+}
+
+button.bubble::after {         
+  bottom: calc(100% - 2px);
+  border-width: 0 7px 8px;
+  border-bottom-color: #fff;
+}
+
+.label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.hint {
+  display: block;
+  margin-top: 4px;
+  font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+  font-size: 11px;
+  -webkit-font-smoothing: none;
+  color: #555;
+}
+
+@container profile (min-width: 520px) {
+  button.bubble {
+    position: relative;   
+    left: auto;
+    right: auto;
+    bottom: auto;
+    grid-column: 3;
+    justify-self: start;
+    width: 100%;
+    max-width: 220px;
+  }
+
+  button.bubble::before,
+  button.bubble::after {
+    left: auto;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  button.bubble::before {         
+    right: 100%;
+    border-width: 9px 10px 9px 0;
+    border-color: transparent var(--bevel-dark) transparent transparent;
+  }
+
+  button.bubble::after {          
+    right: calc(100% - 2px);
+    border-width: 7px 8px 7px 0;
+    border-color: transparent #fff transparent transparent;
+  }
 }

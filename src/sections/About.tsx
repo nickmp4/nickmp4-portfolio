@@ -1,30 +1,46 @@
 import Window from "../components/Window/Window";
 import profileImg from "../assets/nick-head-crop.webp";
+import { useState } from "react";
 // import { socials } from "./About";
 import styles from "./About.module.css";
 
+const funFacts: string[] = ["i got into programming through minecraft mods!", 
+  "i drink at least 200mg of caffeine a day ToT", "both photos on this page were taken by me B)",
+  "spider-man is my fav superhero B)", "i'm learning how to make my own espresso drinks at home :p",
+  "i was born in nyc!", "i used to be a content creator during quarentine :p", "i used to be a barista B)",
+  "i have a cd & vinyl collection B)", "if you send me music recs, i will listen to it"];
+
+function randomIndex(exclude?: number) {
+  if (funFacts.length < 2) return 0;
+  let i;
+  do {
+    i = Math.floor(Math.random() * funFacts.length);
+  } while (i === exclude); 
+  return i;
+}
+
 export default function About() {
+  const [index, setIndex] = useState(() => randomIndex());
   return (
     <div id="about" className={styles.layout}>
       <Window id="about-profile" title="profile.exe" className={styles.pane}>
         <div className={styles.profile}>
-          <div className={styles.frame}>
-            <img src={profileImg} alt="Photo of Nick" className={styles.photo} />
+          <div className={styles.photoArea}>
+              <div className={styles.frame}>
+              <img src={profileImg} alt="Photo of Nick" className={styles.photo} />   
+            </div>
+            <button
+                type="button"
+                className={`field-border ${styles.bubble}`}
+                onClick={() => setIndex((i) => randomIndex(i))}>
+                <strong className={styles.label}>Did you know?</strong>
+                <span aria-live="polite">{funFacts[index]}</span>
+                <span className={styles.hint}>Click for another ▸</span>
+            </button>
           </div>
           <p className={styles.name}>Nick Sheninger (he/they)</p>
           <p className={styles.name}>Software + Web Dev</p>
-          {/* <div className={styles.links}>
-            {socials.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className={`button-link ${styles.link}`}
-                {...(link.external && { target: "_blank", rel: "noopener noreferrer" })}
-              >
-                {link.label}
-              </a>
-            ))}
-          </div> */}
+          <div className="field-border"></div>
         </div>
       </Window>
 
