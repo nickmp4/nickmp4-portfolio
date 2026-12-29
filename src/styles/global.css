@@ -13,7 +13,29 @@ body {
   background-size: var(--grid-size) var(--grid-size);
 }
 
-a { color: var(--link); }
+a { 
+  color: var(--link);
+  cursor: url("/src/assets/cursor/point.cur"), url("/src/assets/cursor/point.png") 6 0, pointer;
+}
+
+html,
+button,
+label,
+select,
+summary,
+[role="button"] {
+  cursor: url("/src/assets/cursor/arrow.cur"), url("/src/assets/cursor/arrow.png") 0 0, default;
+}
+
+a {
+  
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  cursor: url("/src/assets/cursor/beam.cur"), url("/src/assets/cursor/beam.png") 4 8, text;
+}
 
 .window {
   background: var(--surface);
@@ -98,13 +120,6 @@ button:not(:disabled):active {
   background-size: 12px 4px;                 
   background-position: bottom 6px left 8px;  
 }
-
-/* .title-bar-controls button[aria-label="Restore"] {
-  min-width: 32px;
-  min-height: 28px;
-  background-size: calc(8px * var(--tb-scale)) calc(9px * var(--tb-scale));
-  background-position: top calc(2px * var(--tb-scale)) left calc(3px * var(--tb-scale));
-} */
 
 .zoom-outline {
   position: fixed;
