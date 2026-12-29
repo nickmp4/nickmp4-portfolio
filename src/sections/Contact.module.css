@@ -29,3 +29,9 @@
   max-width: 560px;
   color: var(--text);   
 }
+
+.icons {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}

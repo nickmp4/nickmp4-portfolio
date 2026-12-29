@@ -1,10 +1,16 @@
 import Desktop from "../components/Desktop/Desktop";
+import DesktopIcon from "../components/DesktopIcon/DesktopIcon";
+import GuestbookDialog from "../components/GuestbookDialog/GuestbookDialog";
+import guestbookIcon from "../assets/book.png";
 import Window from "../components/Window/Window";
 import aboutBg from "../assets/about-bg.png";
 import styles from "./Contact.module.css";
 import { socials } from "./About";
+import { useState } from "react";
 
 export default function Contact() {
+  const [guestbookOpen, setGuestbookOpen] = useState(false);
+
   return (
     <Desktop id="contact" image={aboutBg} labelledBy="contact-heading">
       <div className={styles.contact}>
@@ -24,8 +30,11 @@ export default function Contact() {
             ))}
           </div>
         </Window>
+        <div className={styles.icons}>
+          <DesktopIcon icon={guestbookIcon} label="Guestbook" onClick={() => setGuestbookOpen(true)} />
+        </div>
       </div>
-      
+      <GuestbookDialog open={guestbookOpen} onClose={() => setGuestbookOpen(false)} />
     </Desktop>
   );
 }

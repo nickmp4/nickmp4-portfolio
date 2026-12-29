@@ -1,0 +1,36 @@
+button.icon,
+button.icon:not(:disabled):active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px;
+  background: none;
+  box-shadow: none;
+  color: #fff;                  
+  text-shadow: 1px 1px 0 #000;
+}
+
+button.icon:focus {
+  outline: none;
+}
+
+.image {
+  image-rendering: pixelated;      
+}
+
+.label {
+  padding: 1px 3px;
+  font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+  font-size: 22px;
+  -webkit-font-smoothing: none;
+}
+
+button.icon:focus-visible .label,
+button.icon:active .label {
+  background: #000080;
+  outline: 1px dotted #fff;
+  text-shadow: none;
+}

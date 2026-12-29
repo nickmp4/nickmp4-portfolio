@@ -26,3 +26,13 @@ export interface Social {
     href: string;
     external?: boolean;
 }
+
+export interface GuestbookEntry {
+  id: number;
+  visitor_number: number;
+  name: string;
+  emoticon: string;
+  created_at: string;
+}
+
+export const EMOTICONS = [":)", ":D", ";)", ":P", "B)", ":O", "<3", "^_^", "XD", "o_O"] as const;

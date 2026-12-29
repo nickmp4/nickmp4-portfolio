@@ -129,3 +129,7 @@ button:not(:disabled):active {
   border: 2px dotted #fff;
   mix-blend-mode: difference; 
 }
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
