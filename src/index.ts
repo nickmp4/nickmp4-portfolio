@@ -35,4 +35,4 @@ export interface GuestbookEntry {
   created_at: string;
 }
 
-export const EMOTICONS = [":)", ":D", ";)", ":P", "B)", ":O", "<3", "^_^", "XD", "o_O"] as const;
+export const EMOTICONS = [":)", ":D", ":3", ":P", "B)", ":O", "<3", "^_^", "XD", "o_O"] as const;
