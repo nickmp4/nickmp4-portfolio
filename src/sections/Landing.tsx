@@ -38,7 +38,7 @@ export default function Landing() {
           headingLevel="p"
           className={styles.window}
         >
-          <h1 id="landing-title" className={styles.hook}>Hi, I'm Nick.mp4</h1>
+          <h1 id="landing-title" ref={hookRef} className={styles.hook}>Hi, I'm Nick.mp4</h1>
           <p className={styles.name}>Nick Sheninger · Software Engineer</p>
           <p className={styles.tagline}>
             Creating software and web apps since 2023.
