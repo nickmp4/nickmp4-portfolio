@@ -10,7 +10,7 @@ export const projects: Project[] = [
     description: "This site! a Windows 98-inspired portfolio built with React and TypeScript.",
     tech: ["React", "TypeScript", "Vite", "Supabase", "98.css"],
     image: portfolio,
-    repoURL: "https://github.com/yourname/nickmp4-portfolio",
+    repoURL: "https://github.com/nickmp4/nickmp4-portfolio",
     liveURL: "https://nickmp4.dev",
   },
   {
