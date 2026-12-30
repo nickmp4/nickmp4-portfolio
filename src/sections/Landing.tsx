@@ -1,6 +1,9 @@
 import Desktop from "../components/Desktop/Desktop";
+import Window from "../components/Window/Window";
 import landingBg from "../assets/landing.png";
 import styles from "./Landing.module.css";
+import { socials } from "./About";
+import DesktopIcon from "../components/DesktopIcon/DesktopIcon";
 import { useRef } from "react";
 import { gsap, useGSAP } from "../lib/gsap";
 
@@ -27,20 +30,56 @@ export default function Landing() {
     });
   });
     return (
-        <Desktop id="home" image={landingBg} labelledBy="landing-title" fullHeight priority>
+    <Desktop id="home" image={landingBg} labelledBy="landing-title" fullHeight priority>
       <div className={styles.landing}>
-        <h1 id="landing-title" ref={hookRef} className={styles.hook} aria-label={hook}>
-          {hook}
-        </h1>
-                <p className={styles.tagline}>
-                    software engineer and web developer leaving the world better than i found it through technology (and enjoyer of old design)
-                </p>
-                <div className={styles.actions}>
-                    <a href="#projects" className={`button-link ${styles.cta}`}>View Projects</a>
-                    <a href="/Resume.pdf" className={`button-link ${styles.cta}`} target="_blank" 
-                    rel="noopener noreferrer">Resume</a>
-                </div>
-            </div>
-        </Desktop>
-    );
+        <Window
+          id="landing-window"
+          title="nick.mp4 - Media Player"
+          headingLevel="p"
+          className={styles.window}
+        >
+          <h1 id="landing-title" className={styles.hook}>Hi, I'm Nick.mp4</h1>
+          <p className={styles.name}>Nick Sheninger · Software Engineer</p>
+          <p className={styles.tagline}>
+            Creating software and web apps since 2023.
+          </p>
+          <p className={styles.aside}>(and enjoyer of old design)</p>
+
+          <div className={styles.actions}>
+            <a href="#projects" className={`button-link ${styles.cta} ${styles.primary}`}>
+              View Projects
+            </a>
+            <a
+              href="/resume.pdf"
+              className={`button-link ${styles.cta}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Resume.pdf
+            </a>
+          </div>
+        </Window>
+
+        <div className={styles.desktopRow}>
+          <div className={styles.icons}>
+            {socials.map(
+              (link) =>
+                link.icon &&
+                link.label !== "Resume" && (
+                  <DesktopIcon
+                    key={link.label}
+                    icon={link.icon}
+                    label={link.label}
+                    href={link.href}
+                    external={link.external}
+                  />
+                )
+            )}
+          </div>
+          <a href="#experience" className={styles.scrollHint}>▼ Scroll</a>
+        </div>
+      </div>
+    </Desktop>
+  );
+
 }

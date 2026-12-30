@@ -22,9 +22,10 @@ export interface Skills {
 }
 
 export interface Social {
-    label: string;
-    href: string;
-    external?: boolean;
+  label: string;
+  href: string;
+  external?: boolean;
+  icon?: string;
 }
 
 export interface GuestbookEntry {

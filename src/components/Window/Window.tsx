@@ -8,7 +8,7 @@ interface WindowProperties {
     id: string;
     title: string;
     children: ReactNode;
-    headingLevel?: "h2" | "h3";
+    headingLevel?: "h2" | "h3" | "p";
     className?: string;
 }
 

@@ -1,3 +1,4 @@
+.icon,
 button.icon,
 button.icon:not(:disabled):active {
   display: flex;
@@ -9,27 +10,28 @@ button.icon:not(:disabled):active {
   padding: 4px;
   background: none;
   box-shadow: none;
-  color: #fff;                  
+  color: #fff;
+  text-decoration: none;
   text-shadow: 1px 1px 0 #000;
 }
 
-button.icon:focus {
+.icon:focus {
   outline: none;
 }
 
 .image {
-  image-rendering: pixelated;      
+  image-rendering: pixelated;
 }
 
 .label {
   padding: 1px 3px;
   font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
-  font-size: 22px;
+  font-size: 11px;
   -webkit-font-smoothing: none;
 }
 
-button.icon:focus-visible .label,
-button.icon:active .label {
+.icon:focus-visible .label,
+.icon:active .label {
   background: #000080;
   outline: 1px dotted #fff;
   text-shadow: none;
