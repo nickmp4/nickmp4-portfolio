@@ -27,16 +27,6 @@ summary,
   cursor: url("/src/assets/cursor/arrow.cur"), url("/src/assets/cursor/arrow.png") 0 0, default;
 }
 
-a {
-  
-}
-
-input[type="text"],
-input[type="email"],
-textarea {
-  cursor: url("/src/assets/cursor/beam.cur"), url("/src/assets/cursor/beam.png") 4 8, text;
-}
-
 .window {
   background: var(--surface);
   box-shadow:

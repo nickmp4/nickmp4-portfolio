@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type SubmitEvent, type MouseEvent } from "react";
 import { EMOTICONS } from "../..";
-import { getRecentGuests, signGuestbook } from "../../lib/guestbook";
+import { getRecentGuests, signGuestbook, getTotalGuests } from "../../lib/guestbook";
 import type { GuestbookEntry } from "../..";
 import styles from "./GuestbookDialog.module.css";
 
@@ -18,6 +18,7 @@ function formatDate(iso: string) {
 export default function GuestbookDialog({ open, onClose }: GuestbookDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [guests, setGuests] = useState<GuestbookEntry[]>([]);
+  const [numGuests, setNumGuests] = useState(0);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
   const [name, setName] = useState("");
   const [emoticon, setEmoticon] = useState<string>(EMOTICONS[0]);
@@ -42,6 +43,14 @@ export default function GuestbookDialog({ open, onClose }: GuestbookDialogProps)
     let cancelled = false;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoadState("loading");
+    getTotalGuests()
+      .then((data) => {
+        if (cancelled) return;
+        setNumGuests(data);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadState("error");
+      });
     getRecentGuests()
       .then((data) => {
         if (cancelled) return;
@@ -131,10 +140,13 @@ export default function GuestbookDialog({ open, onClose }: GuestbookDialogProps)
               </fieldset>
 
               {error && <p role="alert" className={styles.error}>{error}</p>}
-
+            <div className={styles.signArea}>
               <button type="submit" disabled={submitting}>
                 {submitting ? "Signing..." : "Sign"}
               </button>
+              <p>{numGuests} have signed in!</p>
+            </div>
+              
             </form>
           )}
 

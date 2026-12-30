@@ -13,6 +13,14 @@ export async function getRecentGuests(limit = 5): Promise<GuestbookEntry[]> {
   return data;
 }
 
+export async function getTotalGuests(): Promise<number> {
+    const {count, error} = await supabase
+        .from("guestbook_entries")
+        .select('*', {count: 'exact', head: true});
+    if (error) throw error;
+    return count ?? 0;
+}
+
 export async function signGuestbook(name: string, emoticon: string): Promise<GuestbookEntry> {
   const { data, error } = await supabase
     .from("guestbook")

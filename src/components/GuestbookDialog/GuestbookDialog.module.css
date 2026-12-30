@@ -78,7 +78,7 @@
 }
 
 .body button {
-  min-height: 44px;
+  height: 44px;
   padding: 0 20px;
 }
 
@@ -96,4 +96,12 @@
 .body input[type="radio"]:checked + label::after {
   top: 50%;
   transform: translateY(-50%);
+}
+
+.signArea {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+  flex-wrap: wrap;
 }
