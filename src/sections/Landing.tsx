@@ -50,7 +50,7 @@ export default function Landing() {
               View Projects
             </a>
             <a
-              href="/resume.pdf"
+              href="/Resume.pdf"
               className={`button-link ${styles.cta}`}
               target="_blank"
               rel="noopener noreferrer"

@@ -7,7 +7,7 @@ import styles from "./About.module.css";
 const funFacts: string[] = ["i got into programming through minecraft mods!", 
   "i drink at least 200mg of caffeine a day ToT", "both photos on this page were taken by me B)",
   "spider-man is my fav superhero  ^_^", "i'm learning how to make my own espresso drinks at home :p",
-  "i was born in nyc!", "i used to be a content creator during quarentine :p", "i used to be a barista B)",
+  "i was born in nyc!", "i used to be a content creator during quarantine :p", "i used to be a barista B)",
   "i have a cd & vinyl collection B)", "if you send me music recs, i will listen to it",
   "i really love late 90s/early 2000s design <3", "i did a study abroad in france!", "sign in using the guestbook below!",
   "this is the third portfolio site ive ever made O_O", "i still use emoiticons to this day ^_^", "i have two small dogs: roxie and taz"];
